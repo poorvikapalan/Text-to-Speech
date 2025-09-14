@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Background image styling */
+      <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      background: url("https://image.slidesdocs.com/responsive-images/background/technology-clean-business-geometric-simple-blue-powerpoint-background_e3130f8dc2__960_540.jpg");
+      background-size : cover;
+    }
+
+    .container {
+      background-color: #ffffffcc;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+      display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; 
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+      align-items: center;
+    }
+
+    textarea {
+      width: 50%;
+      height: 50px;
+      padding: 15px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #7f5af0;
+      box-shadow: 0 0 8px rgba(127, 90, 240, 0.3);
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #7f5af0;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #5936cf;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+    
+
+  </style>
+
+</head>
+<body>
+  <h1>Text To Speech</h1>
+  <textarea id="textinput" rows="4" cols="50" placeholder="Enter Your Text"></textarea>
+  <button onclick="speak()">Text To Speech</button>
+
+  <script>
+    const TTS_API_KEY = "FQbKkjo43y74cnbzgdvotaEv3z1IYMxjakqqGy4a6L6p";
+    const TTS_URL = "https://api.au-syd.text-to-speech.watson.cloud.ibm.com/instances/67403f15-8dd1-4b81-9a6b-9a75e960d099";
+
+    async function speak() {
+      const text = document.getElementById("textinput").value;
+
+      const response = await fetch(`${TTS_URL}/v1/synthesize?voice=en-US_AllisonV3Voice`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "audio/mp3",
+          "Authorization": "Basic " + btoa("apikey:" + TTS_API_KEY)
+        },
+        body: JSON.stringify({ text: text })
+      });
+
+      if (!response.ok) {
+        console.error("Error with TTS API:", await response.text());
+        return;
+      }
+
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+      audio.play();
+    }
+  </script>
+</body>
+
+</html>
